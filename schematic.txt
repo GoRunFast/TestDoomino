@@ -1,0 +1,99 @@
+Mortal Kombat 1 Arduino Uno Schematic
+
+Components:
+- Arduino Uno R3
+- 0.96" I2C SSD1306 OLED Display
+- 6 Push Buttons
+- 1 Passive Buzzer
+- Breadboard and Jumper Wires
+- 6 10kΩ Resistors (pull-up)
+
+Wiring Connections:
+
+Arduino Uno Pinout:
++------------------+
+| AREF  [o]  [o] 3.3V |
+|  2    [o]  [o] 5V   |
+|  3    [o]  [o] RST  |
+|  4    [o]  [o] GND  |
+|  5    [o]  [o] GND  |
+|  6    [o]  [o] VIN  |
+|  7    [o]  [o] A0   |
+|  8    [o]  [o] A1   |
+|  9    [o]  [o] A2   |
+| 10    [o]  [o] A3   |
+| 11    [o]  [o] A4   | <- SDA (OLED)
+| 12    [o]  [o] A5   | <- SCL (OLED)
+| RX0   [o]  [o] TX1  |
+| GND   [o]  [o] D13  |
+| GND   [o]  [o] D12  |
+| GND   [o]  [o] D11  |
+|       +----------+  |
++---------------------+
+
+OLED Display Connections:
+SSD1306 OLED Display Pinout:
++-------------+
+| [VCC]  [GND] |
+| [SDA]  [SCL] |
++-------------+
+
+Connection:
+- OLED VCC → Arduino 5V
+- OLED GND → Arduino GND
+- OLED SDA → Arduino A4
+- OLED SCL → Arduino A5
+
+Button Connections:
+Button 1 (UP): Pin 2
+Button 2 (DOWN): Pin 3
+Button 3 (BACK): Pin 4
+Button 4 (FORWARD): Pin 5
+Button 5 (PUNCH): Pin 6
+Button 6 (KICK): Pin 7
+
+Each button connection:
+- One side of button → Arduino pin
+- Other side of button → GND
+- 10kΩ pull-up resistor between Arduino pin and 5V
+
+Buzzer Connection:
+- Positive pin → Arduino Pin 8
+- Negative pin → GND
+
+Complete Circuit Diagram (Text Representation):
+
+[5V] ----+---- [10kΩ] ----+---- [10kΩ] ----+---- [10kΩ] ----+---- [10kΩ] ----+---- [10kΩ] ----+---- [10kΩ]
+         |               |               |               |               |               |
+         |               |               |               |               |               |
+         +-- [Btn UP] -- [Pin 2]        |               |               |               |
+         |               |               |               |               |               |
+         +-- [Btn DOWN] - [Pin 3]       |               |               |               |
+         |               |               |               |               |               |
+         +-- [Btn BACK] - [Pin 4]       |               |               |               |
+         |               |               |               |               |               |
+         +-- [Btn FWD] -- [Pin 5]       |               |               |
+         |               |               |               |               |
+         +-- [Btn PUNCH] - [Pin 6]      |               |
+         |               |               |               |
+         +-- [Btn KICK] -- [Pin 7]      |
+         |                               |
+         +-------------------------------+
+         |
+         +-- [SSD1306 OLED Display]
+             SDA → A4
+             SCL → A5
+             VCC → 5V
+             GND → GND
+
+Buzzer:
+[Pin 8] ---- [Buzzer+] 
+GND ---- [Buzzer-]
+
+Ground Connections:
+All button ground sides, OLED GND, and Buzzer negative are connected to common ground rail.
+
+Power Connections:
+All pull-up resistors connect to 5V rail, OLED VCC connects to 5V rail.
+
+Note: The Arduino Uno can provide sufficient power for this circuit, but for extended use, consider using an external power supply.
