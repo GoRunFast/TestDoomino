@@ -1,0 +1,36 @@
+```
+# Compiled and build artifacts
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.out
+
+# Dependencies
+libraries/
+*.a
+*.so
+*.dylib
+*.dll
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arduino-specific
+*.build/
+build/
+dist/
+*.hex
+*.bin
+*.elf
+```
