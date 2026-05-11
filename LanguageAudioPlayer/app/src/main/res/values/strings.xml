@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Language Audio Player</string>
+    <string name="open_folder">Open Folder</string>
+    <string name="silence_threshold">Silence Threshold</string>
+    <string name="repeat_count">Repeat Count</string>
+    <string name="playback_speed">Playback Speed</string>
+    <string name="loop_track">Loop Track</string>
+    <string name="loop_folder">Loop Folder</string>
+    <string name="no_file_selected">No file selected</string>
+    <string name="segment_info">Segment %1$d of %2$d</string>
+</resources>
